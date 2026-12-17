@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS 322 MCQ practice</title>
+<meta name="claude:search" content="A multiple-choice practice set for a software engineering final, in the professor's format: several correct answers per question and points lost for each wrong or missed choice. Tick the choices, check them, and read why each one is right or wrong. Covers probability, life cycle models, data modeling, Petri nets, teams, coupling and cohesion, information theory, testing and ethics. Also called a quiz bank or concept review.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#14181d,#e8edf2);--soft:light-dark(#59616b,#9aa6b2);
+ --line:light-dark(#dfe3e8,#26313d);--panel:light-dark(#f2f5f8,#16212c);--pen:light-dark(#1d5fa8,#7db4ee);
+ --ok:light-dark(#1d7a45,#6fd39b);--okbg:light-dark(#e3f4ea,#12301f);--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fbe7e5,#3a1714);
+ --may:light-dark(#8a5a00,#f0c060);--maybg:light-dark(#fbf1dc,#33280f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+header{background:var(--pen);color:#fff;padding:28px 16px 24px}
+:root[data-theme=dark] header{color:#0f1720}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#0f1720}}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 10px}
+header p{margin:6px 0;max-width:68ch}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+nav a{flex:none;color:var(--pen);text-decoration:none;font-weight:700;font-size:15px;padding:13px 10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.bar button,.chk{font:inherit;font-size:16px;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:2px solid var(--pen);background:var(--bg);color:var(--pen)}
+.bar button[aria-pressed=true],.chk{background:var(--pen);color:var(--bg)}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--pen);outline-offset:2px}
+.total{font-weight:700;font-size:18px}
+.total small{font-weight:400;color:var(--soft);font-size:14px;display:block}
+h2{font-size:26px;line-height:1.15;margin:44px 0 6px;padding-top:12px;border-top:3px solid var(--ink)}
+.blurb{color:var(--soft);margin:0 0 8px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;background:var(--bg)}
+.src{font-size:14px;color:var(--soft);margin-bottom:4px}
+.src b{color:var(--pen)}
+.stem{font-weight:700;margin:0 0 10px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:9px;margin:4px 0;cursor:pointer;border:1px solid transparent}
+.o input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--soft);border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--soft);margin-top:1px}
+.o input:checked+.box{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.o .t{flex:1}
+.why{display:none;font-size:15px;color:var(--soft);margin-top:3px}
+.q.shown .why{display:block}
+.q.shown .o{cursor:default}
+.q.shown .o.y{background:var(--okbg);border-color:var(--ok)}
+.q.shown .o.n.picked{background:var(--badbg);border-color:var(--bad)}
+.q.shown .o.y.missed{background:var(--badbg);border-color:var(--bad)}
+.q.shown .o.m{background:var(--maybg);border-color:var(--may)}
+.tag{font-size:13px;font-weight:700;margin-right:4px}
+.tag.y{color:var(--ok)}.tag.n{color:var(--bad)}.tag.m{color:var(--may)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.res{font-weight:700}
+.res.full{color:var(--ok)}.res.part{color:var(--bad)}
+.again{font:inherit;font-size:15px;background:none;border:0;color:var(--pen);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+.note{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.note h3{margin:0 0 6px;font-size:18px}
+.note ul{margin:6px 0;padding-left:20px}.note li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:top}th{color:var(--soft)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--panel);border-radius:9px;padding:10px 12px;overflow-x:auto;font-size:13px;margin:6px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend .ly::before{background:var(--ok)}.legend .ln::before{background:var(--bad)}.legend .lm::before{background:var(--may)}
+@media(max-width:600px){body{font-size:16px}.q{padding:13px}h2{font-size:22px}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>MCQ practice for the CS 322 final</h1>
+<p>Everything in his notes that a multiple-choice question could ask, plus every real MCQ from the Spring 2026 final and Prelim 2. Tick every choice you think is right, then press <b>Check</b>.</p>
+<p>Scoring copies his rule: each question is worth 4 points (5 for the Prelim 2 ones), and you lose 1 point (2 for Prelim 2) for every wrong tick or missed tick, down to 0.</p>
+</div></header>
+
+<nav id="nav"></nav>
+
+<div class="wrap">
+<div class="bar">
+  <button id="mode" aria-pressed="false">Show all answers</button>
+  <button id="reset">Clear my ticks</button>
+  <div class="total" id="total"></div>
+</div>
+<div class="legend"><span class="ly">right choice</span><span class="ln">wrong choice, or a right one you missed</span><span class="lm">debatable: not scored</span></div>
+
+<div class="note">
+<h3>How to read the answers</h3>
+<ul>
+<li>Each "why" names its source, such as "W12" for his week 12 notes. Most choices come straight from his notes.</li>
+<li>The answer keys are mine, not his. Where his notes don't settle a choice, it is marked <b style="color:var(--may)">debatable</b> and not scored.</li>
+<li>Questions marked "his exam" are his real questions. All others are practice questions I wrote from his notes.</li>
+</ul>
+</div>
+
+<div class="note" id="traps">
+<h3>Pairs he likes to mix up</h3>
+<table>
+<tr><th>This</th><th>is not this</th></tr>
+<tr><td><b>Understandability</b>: easy for developers to read (names, clean logic, layout)</td><td><b>User-friendliness</b>: easy for users (GUI, prompts, easy to learn)</td></tr>
+<tr><td><b>Cohesion levels</b>: coincidental, logical, temporal, procedural, functional, informational</td><td><b>Coupling levels</b>: content, common, control, stamp, data, no direct relation</td></tr>
+<tr><td><b>Re-engineering</b>: rewrite or redesign, same functionality</td><td><b>Reverse engineering</b>: pull the design out of existing code or binaries</td></tr>
+<tr><td><b>Verification</b>: meets the spec</td><td><b>Validation</b>: verification plus other quality, such as reputation</td></tr>
+<tr><td><b>Double-blind</b>: proctors and subjects both blind</td><td><b>Single-blind / A/B</b>: only one side blind</td></tr>
+<tr><td><b>FSM</b>: formal, not UML</td><td><b>State chart</b>: UML, slightly more powerful</td></tr>
+<tr><td><b>Very close team</b>: egoless, but less critical and kills ideas</td><td><b>Very loose team</b>: enemies, but more robust programs</td></tr>
+</table>
+<p style="font-size:15px;color:var(--soft);margin-bottom:0">Warning: the "understandability" answer in your <code>CSC 322 Final ReviewCo.pdf</code> describes a clear user interface and help docs. By his week 12 notes, that is user-friendliness. Don't copy it.</p>
+</div>
+
+<main id="list"></main>
+
+<div class="note" style="margin-top:40px">
+<h3>Not covered here</h3>
+<p style="margin:0">The October 2021 and older midterms ask you to "define the 3 crucial complexities in computing." His notes, as you pasted them, never list three. So I left that topic out instead of guessing.</p>
+</div>
+<p style="color:var(--soft);font-size:14px;margin:30px 0 60px">Sources: his week 2 to 13 notes; finals from Spring 2020, Fall 2020, Fall 2021 and Spring 2026; Prelim 2 (Spring 2026); the Fall 2020, October 2021 and Spring 2022 midterms.</p>
+</div>
+
+<script>
+{
+const SEC=[
+['real','His real MCQs','Spring 2026 final Q1 and Prelim 2 Q1, word for word. The keys are my analysis.'],
+['prob','Probability and statistics','Weeks 2 to 4: missing customer, Bayes, independence, hashing, testing, median, sampling.'],
+['se','Why software engineering','Week 4: the software crisis, conventional engineering, moving targets and mutual misunderstanding.'],
+['life','Life cycle models','Weeks 5 and 6: waterfall, rapid prototyping, evolutionary, spiral and agile.'],
+['anal','System analysis','Weeks 6 and 7: description techniques, UML, use-case diagrams, FSMs and state charts.'],
+['data','Data modeling','Week 8: relational databases, 3NF, E/R notation and the 3 bankers.'],
+['petri','Petri nets, JSD and class diagrams','Weeks 9 and 11.'],
+['plan','Planning and cost estimation','Week 10.'],
+['team','Teams','Week 11: leadership, developer types and group cohesiveness.'],
+['design','Design: coupling, cohesion, quality','Week 12.'],
+['low','Low-level design and information theory','Week 13: search, puzzles, entropy, Huffman and parity.'],
+['test','Testing, AI, re-engineering and ethics','Week 13.'],
+['old','Older-exam topics not in his notes','These were on 2020 and 2021 finals. Answers use standard definitions, not his notes.']
+];
+// o: [code, text, why]   code 1 = right, 0 = wrong, 2 = debatable (not scored)
+const Q=[
+// ---------- REAL ----------
+{s:'real',src:'his exam: Spring 2026 final, 1.1',q:'As a software engineer working on military projects, ethics rules you must observe:',o:[
+[1,'Protect national security','W13: "For military: national security, clearance, data of different levels."'],
+[1,'Must have clearance','W13, same line.'],
+[1,'Watch out for file classifications','W13: "data of different levels" means classification levels.'],
+[2,"Don't copy others' code",'True as general ethics, but his military line does not list it. I could not tell if he meant it as a trap.'],
+[1,'Be competent','W13: "Be respectful, competent, careful" and "Be competent and do good."']]},
+{s:'real',src:'his exam: Spring 2026 final, 1.2',q:'Which of the following are the right descriptions of very close group cohesiveness?',o:[
+[1,'Encourage egoless coding','W11 very close pros: "egoless coding/analysis".'],
+[0,'Members unwilling to help each other','W11: that is the very loose group ("no one wants to help").'],
+[0,'Force the members to work hard to not be hurt by other members','W11: that describes the very loose group, where members find trouble with each other.'],
+[1,'Potential trouble to higher-up leaders','W11 very close cons: "higher-ups hate close teams for possible danger to the company".'],
+[1,'Discourage brilliant ideas','W11 very close cons: "kill great ideas".']]},
+{s:'real',src:'his exam: Spring 2026 final, 1.3',q:'Which of the following are acceptable coupling relations (no need for special justifications during code review)?',o:[
+[1,'No direct relation','W12: the best coupling level.'],
+[0,'Functional','W12: functional is a cohesion level, not a coupling level.'],
+[1,'Control','W12: control is better than common. Only common needs "strong justifications", and content is the worst. My reading: everything better than common is acceptable.'],
+[1,'Stamp','Same reasoning: stamp is better than common.'],
+[0,'Procedural','W12: procedural is a cohesion level, not a coupling level.']]},
+{s:'real',src:'his exam: Spring 2026 final, 1.4',q:'Which of the following are examples of software re-engineering?',o:[
+[1,'Use RUST to rewrite a Java-based working system','W13: re-engineering means "rewrite or redesign a legacy system ... without changing its functionality".'],
+[2,'Using LLM in place of DB to enhance the current system','A redesign, but an LLM does not store data like a database, so the functionality likely changes. My lean is no, but his notes do not settle it.'],
+[0,'Retrieve the design idea from the source code','W13: getting the design out of existing code is reverse engineering.'],
+[0,'Draw a Petri-net from the source code','Reverse engineering: code to diagrams.'],
+[1,'Change the record-based data structure to a hierarchy of objects','A redesign of a working system that keeps its functionality.']]},
+{s:'real',src:'his exam: Spring 2026 final, 1.5',q:'Which of the following will improve the understandability of a software system?',o:[
+[1,'Use meaningful variable/function names','W12: understandability is "easy to comprehend by peer developers/self; good for maintenance".'],
+[0,'Provide adequate prompts to users as clear guides','User-friendliness: "pleases users; easy to learn/use".'],
+[1,'Use a clean logic/algorithm','Helps developers read the code.'],
+[0,'Develop an easy-to-understand GUI','User-friendliness, not understandability.'],
+[1,'Clean source code layout, such as indentation','Helps developers read the code.']]},
+{s:'real',p:5,pen:2,src:'his exam: Prelim 2, 1.1',q:'Which of the following choices are viable life cycle models?',o:[
+[0,'Build and fix','W4: "Originally, just code and fix", which led to the software crisis. Not viable.'],
+[1,'Water-fall','W5.'],
+[0,'Try and run','Not a model in his notes.'],
+[1,'Agile','W6: "current dominant model".'],
+[1,'Spiral','W5.'],
+[0,'Peer coding','A practice, not a life cycle model.']]},
+{s:'real',p:5,pen:2,src:'his exam: Prelim 2, 1.2',q:'Which statements are right about 3NF?',o:[
+[1,'Avoid update redundancy','W8: refinement reduces "space and update redundancy".'],
+[1,'Avoid space redundancy','W8, same line.'],
+[0,"A DB must be 3NF to be called a database, otherwise it's a data warehouse",'Not in his notes, and not true.'],
+[0,'Improve system use-friendliness','3NF is about data, not users.'],
+[1,'Improve system efficiency','W8: "ensure 3NF to make your data modeling efficient".'],
+[2,'Any data file with only 2 attributes must be 3NF','Textbook theory says any 2-attribute relation is in BCNF, so also 3NF. His notes do not say this, and he may have meant it as a trap.']]},
+{s:'real',p:5,pen:2,src:'his exam: Prelim 2, 1.3',q:'Which of the following are semi-formal system analysis methods?',o:[
+[0,'FSM','W7: "Finite State Machine: a formal method".'],
+[1,'Use-case diagram','W6: semi-formal = "combination of diagrams, NL, formula". A use-case diagram is a diagram with English labels. My reading; he does not label it directly.'],
+[1,'E/R diagram','Same reasoning: a diagram with English names.'],
+[0,'Petri-net','W8/W9: "Petri nets are a powerful formal method".'],
+[1,'Jackson System Dev','Same reasoning: a tree diagram with English service names.'],
+[2,'State chart','He calls it "slightly more powerful than an FSM" (formal) but also UML. Not settled by his notes.']]},
+{s:'real',p:5,pen:2,src:'his exam: Prelim 2, 1.4',q:'Which of the following are useful software cost estimation methods?',o:[
+[1,'By # of lines','W10 method b.'],
+[0,'By # of developers','Not in his list.'],
+[0,'By # of modules','Not in his list.'],
+[1,'By expert consulting','W10 method d.'],
+[1,'By bidding','W10 method f.'],
+[0,'By # of tokens consumed by the system','Not in his list.']]},
+// ---------- PROB ----------
+{s:'prob',src:'W2',q:'Missing customer: N customers, some missing. Which ideas are right?',o:[
+[1,'One missing: subtract the sum of the remaining IDs from the sum of 1..N','W2: uses O(1) space instead of an O(n) lookup table.'],
+[0,'A lookup table of N flags is the space-efficient way','W2: the table is O(n) space, which is what the sum avoids.'],
+[1,'Two missing: use the sum and the product, with logs to avoid overflow','W2.'],
+[1,'k missing: keep the power sums of i^m for m = 1..k, giving k equations for k unknowns','W2: "the latter solution is more scalable".'],
+[0,'Sort the remaining customers first','Not his idea, and it costs O(n log n).']]},
+{s:'prob',src:'W2',q:'Classic vs. Bayesian probability:',o:[
+[1,'Classic probability counts repeated experiments','W2.'],
+[0,'Classic probability is feasible for most useful events','W2: "infeasible for many useful events".'],
+[1,'Bayesian probability is a conditional probability P(A|B), a belief','W2: p(rain | CBS data) = 0.9 vs p(rain | ABC data) = 0.6.'],
+[1,'Strictly speaking, the prior P(A) is also conditional: P(A | prior knowledge)','W2.'],
+[1,'Bayes updates the posterior from prior, likelihood and evidence, and is "the actual foundation of current AI"','W2.']]},
+{s:'prob',src:'W2',q:'Independence and the speeding example:',o:[
+[1,'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)','W2 sum rule.'],
+[1,'If A and B are independent, P(A, B) = P(A)·P(B)','W2 product rule.'],
+[1,'If A and B are independent, P(A | B) = P(A)','W2.'],
+[1,'Speeding daily with a 0.05 chance of being caught, P(never caught in a year) = 0.95^365 ≈ 7.4×10⁻⁹','W2: "essentially 0".'],
+[0,'Being caught yesterday and being caught today are dependent events','W2 uses them as the example of independent events.']]},
+{s:'prob',src:'W2 and Prelim 2 Q2',q:'Hashing n balls into bins:',o:[
+[1,'The best hash is modeled as an "uninterested monkey" throwing balls into bins at random','W2.'],
+[1,'With n balls and n bins, P(a bin stays empty) = (1 − 1/n)^n ≈ e⁻¹ ≈ 0.37','W2.'],
+[1,'To avoid collisions you need more bins, such as 2n for n balls','W2: that costs space.'],
+[0,'Hashing is preferred for large data such as databases','W2: hashing is good for small data; large ones like DBs favor sorting-based methods.'],
+[1,'With n/m = a, the fraction of empty bins is about e^(−a)','(1 − 1/m)^n ≈ e^(−n/m). My derivation for Prelim 2 Q2.']]},
+{s:'prob',src:'W2 (optimal stopping)',q:'The job seeker / hiring decision problem:',o:[
+[1,'Keep a learning (explore) group first to learn the candidate pool','W2.'],
+[1,'Then use a decision (exploit) group','W2.'],
+[1,'The usual explore share is about 1/e ≈ 37%','Standard result, and in your own notes. His pasted notes cut off before giving a number.'],
+[0,'Always pick the first candidate','That skips the learning group.']]},
+{s:'prob',src:'W3',q:'In the AI era, he says to spend more time on:',o:[
+[1,'What is to be done?','W3.'],[1,'Why do we want to do it?','W3.'],[1,'What is the complexity?','W3.'],
+[1,'What is the uncertainty, and how to handle it?','W3.'],[0,'Which framework to code it in','Not in his list.']]},
+{s:'prob',src:'W3',q:'Skip list and express trains:',o:[
+[1,'The skip list comes from the NYC subway express line','W3.'],
+[1,'With N local stops, the average number of stops is N/2','W3.'],
+[1,'With X express stops, the average becomes X/2 + N/(2X)','W3.'],
+[1,'X = √N minimizes it','W3: set the derivative to 0.'],
+[0,'X = N/2 minimizes it','Wrong: the minimum is at √N.']]},
+{s:'prob',src:'W3',q:'Law of large numbers and the central limit theorem:',o:[
+[1,'LLN: stable statistics need many experiments with a large population','W3.'],
+[1,'CLT: the mean of the data follows N(μ, σ²/n)','W3.'],
+[1,'Behind it: measured value = true value + Gaussian noise','W3.'],
+[1,'The more noise sources, the better, because their sum becomes Gaussian','W3.'],
+[0,'The CLT says every data set is itself Gaussian','It is about the mean, not each data point.']]},
+{s:'prob',src:'W3; asked as a written question on every older final',q:'Double-blind testing:',o:[
+[1,'It removes bias from both proctors and subjects','W3 rule of thumb.'],
+[1,'Fertilizer example: randomly assign fertilizers to small plots','W3.'],
+[1,'Random assignment roughly cancels confounding factors (weather, geography, people, animals)','W3.'],
+[0,'The farmers should know which fertilizer each plot got','W3: the farmers and the company "have no idea about the assignment".'],
+[1,"It comes from Fisher's randomized testing and is required by the FDA for medicine",'W3.']]},
+{s:'prob',src:'W3; Fall 2021 final 1f',q:'Single-blind and A/B testing:',o:[
+[1,'Single-blind: blind to only one party','W3.'],
+[1,'Single-blind is quick and easy but has flaws','W3.'],
+[1,'A/B testing is, in theory, single-blind','W3: the company may choose which users or IPs to test.'],
+[0,'A/B testing is double-blind','W3: single-blind.'],
+[1,'To compare two search engines fairly, assign users at random and hide which engine is which from users and evaluators','Applies the W3 double-blind rule. The Spring 2020 and Oct 2021 exams asked this.']]},
+{s:'prob',src:'W3 and W4',q:'Mean, median and outliers:',o:[
+[1,'"Typical" income or SAT uses the median, not the mean','W3.'],
+[1,'One outlier, such as a $1 billion income, can destroy the mean','W3.'],
+[1,'The median ignores outliers as long as they are under 50%','W3.'],
+[0,'The mean is more robust than the median','W3/W4: order statistics are more robust.'],
+[1,'Removing the top and bottom 5% makes the mean and std robust again','W4.']]},
+{s:'prob',src:'W4',q:'Counting and running averages:',o:[
+[1,'Fish: label some, release, catch again later; the labeled ratio estimates the total','W4 mark and recapture.'],
+[1,'Repeat the catches to get a stable estimate','W4.'],
+[1,'Counting grass needs another blind, uniform sampling','W4.'],
+[1,'Running average: p_new = p_old + η(d_new − p_old), with η = 1/cnt','W4: O(1) space instead of O(n).'],
+[0,'A good learning factor η stays large forever','W4: η is large at first and almost 0 when cnt is large.']]},
+// ---------- SE ----------
+{s:'se',src:'W4; Oct 2021 midterm 1a',q:'The software crisis and its fix:',o:[
+[1,'Early systems were late, expensive, unreliable and impossible to maintain','W4.'],
+[1,'The DoD was about to drop software altogether','W4.'],
+[1,'M. Hamilton of MIT used engineering principles to build large software','W4. She won the Presidential Medal from President Obama in 2016.'],
+[1,'Most software engineering ideas were supported or financed by DoD agencies','W4.'],
+[0,'The fix was "code and fix" done faster','W4: code and fix was the original problem.']]},
+{s:'se',src:'W4; Oct 2021 midterm 1a',q:'Conventional engineering vs. software engineering:',o:[
+[1,'Main difference: software lacks visualization','W4.'],
+[1,'Main similarity: both use life cycle models and applied math/stats','W4.'],
+[1,'Conventional steps: requirements, plan, design (blueprint), construct, test, deliver, maintain','W4: the bridge example.'],
+[0,'Software engineering should not copy conventional engineering','W4: "Software engineering should copy this to be successful."'],
+[0,'Main difference: software engineering uses no math','W4: math is the similarity.']]},
+{s:'se',src:'W4',q:'The "moving target" problem:',o:[
+[1,'Clients who bankroll the project feel entitled to any change','W4.'],
+[1,'OO data abstraction helps','W4.'],
+[1,'Functional programming helps, such as higher-order functions','W4: the function is a first-class object.'],
+[0,'The fix is to refuse every client change','Not in his notes.'],
+[1,'A life cycle model is the steps to take when developing a system','W4 definition.']]},
+{s:'se',src:'W4 and W5; Oct 2021 midterm 1d',q:'Mutual misunderstanding:',o:[
+[1,'Both sides honestly think they understand each other, but they don\'t','W4.'],
+[1,'It comes from domain differences and overconfidence: "expertise bubbles"','W4.'],
+[1,'It can produce a totally different system than expected','W4.'],
+[0,'It only happens between different natural languages','W4: same-language words like "Java" or "Python" are ambiguous too.'],
+[1,'Fixes: different NL, diagrams, math/logic, prototypes','W5: the 4 ways to reduce it.']]},
+{s:'se',src:'W5',q:'Ways to reduce mutual misunderstanding (W5):',o:[
+[1,'Use a different natural language, with more context','W5. But "a little more NL invites more ambiguity".'],
+[1,'Diagrams, figures and charts','W5.'],
+[1,'Math and logic, a universal language','W5: "no room for ambiguity".'],
+[1,'A prototype (Python, SQL, shell scripting)','W5.'],
+[0,'Write longer English specs, which always remove ambiguity','W5: more NL invites more ambiguity.']]},
+// ---------- LIFE ----------
+{s:'life',src:'W5',q:'Which belong to the waterfall model?',o:[
+[1,'Specs can be legal documents','W5 1.1.'],
+[1,'The SQA team signs off on every phase','W5.'],
+[1,'Feedback from later stages to earlier ones','W5: that is why it is called waterfall.'],
+[0,'No documents are needed','W5: strict docs are a pro.'],
+[1,'Retirement when the system is beyond repair','W5 1.7.']]},
+{s:'life',src:'W5',q:'Waterfall phases and their outputs:',o:[
+[1,'Planning: money, personnel, hardware/software','W5 1.2.'],
+[1,'Design: high level = modularization; low level = data structures + algorithms','W5 1.3.'],
+[1,'Implementation: coding plus debugging, which is subjective testing','W5 1.4.'],
+[1,'Testing by different people, or a "cold self", for objectivity','W5 1.5.'],
+[0,'Maintenance comes before testing','W5 order: testing, then maintenance.']]},
+{s:'life',src:'W5',q:'Waterfall pros and cons:',o:[
+[1,'Pro: first life cycle model, which changed large software development','W5.'],
+[1,'Con: too long','W5.'],
+[1,'Con: too little communication between clients, users and developers','W5.'],
+[1,'Con: potential major risks','W5.'],
+[0,'Con: no quality assurance','W5: SQA ensures quality is a pro.']]},
+{s:'life',src:'W5',q:'Feasibility (requirement analysis):',o:[
+[1,'NP-hard: hard to find candidates, relatively easy to verify','W5.'],
+[1,'Not every problem can be computed by a Turing machine','W5.'],
+[1,'Ethical and political issues are part of feasibility','W5.'],
+[0,'Feasibility is only about money','W5 lists more.'],
+[1,'Requirement analysis uses meetings, interviews and a feasibility study','W5.']]},
+{s:'life',src:'W5',q:'Rapid prototyping:',o:[
+[1,'Build the major part quickly, ignoring non-essential properties','W5.'],
+[1,'It reduces mutual misunderstanding between clients and developers','W5.'],
+[1,'It also improves communication between developers and testers','W5.'],
+[0,'It is a stand-alone life cycle model','W5: "not a stand-alone model".'],
+[1,'Con: more moving targets, because the system is so handy for clients','W5.']]},
+{s:'life',src:'W5',q:'Evolutionary model:',o:[
+[1,'Split the system into builds and build them one by one','W5.'],
+[1,'Lowers risk for both clients and developers','W5.'],
+[1,'Better communication with a real working system','W5.'],
+[1,'Con: hard to plan and integrate, unless the builds are independent','W5.'],
+[0,'All builds are delivered together at the end','W5: they are finished one at a time.']]},
+{s:'life',src:'W5 and W6',q:'Spiral and agile:',o:[
+[1,'Spiral adds risk analysis to each waterfall phase','W5.'],
+[1,'Spiral is very safe but too costly, good only for military, finance or medical','W5.'],
+[1,'Agile is the current dominant model: standups, sprints, PI meetings','W6.'],
+[1,'Agile con: too many meetings, and moving targets','W6.'],
+[0,'Spiral is the best choice for a small startup','W5: it needs deep pockets.']]},
+// ---------- ANAL ----------
+{s:'anal',src:'W6',q:'System description techniques:',o:[
+[1,'Informal: natural language, with redundancy and ambiguity','W6.'],
+[1,'Formal: logic, formal diagrams, math equations, code','W6.'],
+[1,'Semi-formal: a mix of diagrams, NL and formulas','W6.'],
+[0,'Formal methods leave lots of room for misunderstanding','W6: "little room".'],
+[1,'UML is the industry standard for software modeling','W6.']]},
+{s:'anal',src:'W6',q:'Use-case diagram:',o:[
+[1,'A rectangle bounds the system','W6.'],
+[1,'Ordinary users on the left, privileged users on the right','W6.'],
+[1,'Ovals inside are features to develop','W6.'],
+[1,'Lines link each oval to its stakeholders','W6.'],
+[0,'Arrows show the order in which features run','Not in his description.']]},
+{s:'anal',src:'W6',q:'Perspective-based modeling:',o:[
+[1,'Blind people describing an elephant: try every viewpoint','W6.'],
+[1,'Facing a new system, developers can\'t see much at first','W6.'],
+[0,'One diagram is enough for a complete picture','W6: exhaust all perspectives.'],
+[1,'Diagrams are different ways to show your understanding of the problem','W11 prelim 2 takeaway.']]},
+{s:'anal',src:'W7',q:'Finite state machine:',o:[
+[1,'Parts: alphabet, states, predicates/actions, initial/final states','W7.'],
+[1,'It is a formal method','W7.'],
+[1,'Even binary numbers: very simple FSM','W7.'],
+[1,'Binary numbers with remainder 1 over 3: more challenging (leetcode-like)','W7.'],
+[0,'FSM has tokens that move between places','That is a Petri net.']]},
+{s:'anal',src:'W7',q:'State chart:',o:[
+[1,'A long bar for the initial/base state','W7.'],
+[1,'All states are rectangles','W7.'],
+[1,'It returns to the base without any event','W7.'],
+[1,'A state chart is UML; an FSM is not','W7.'],
+[0,'An FSM can count the patterns 010|101 but a state chart cannot','W7: the opposite.']]},
+{s:'anal',src:'W7',q:'Prelim 1 lessons:',o:[
+[1,'Attendance vs. score (Welch test) is a correlation, not a double-blind test','W7.'],
+[1,'Show math/stat/alg rigor, not hand-wavy descriptions','W7.'],
+[1,'If an answer is ridiculous (like O(n³)), it must be wrong','W7.'],
+[0,'The Welch test proves that attending causes higher scores','W7: correlation only.']]},
+// ---------- DATA ----------
+{s:'data',src:'W8',q:'Relational databases:',o:[
+[1,'Invented by Codd','W8.'],
+[1,'A table is a set of tuples (rows); attributes are vertical fields','W8.'],
+[1,'A key is the attribute(s) that uniquely identify a tuple','W8.'],
+[1,'The choice of key is the main reason RDBs succeeded','W8.'],
+[0,'Schema refinement may lose information if it saves space','W8: "cannot incur any information loss".']]},
+{s:'data',src:'W8',q:'Schema refinement and 3NF:',o:[
+[1,'Goal: reduce space and update redundancy','W8.'],
+[1,'3NF: keep only the key and attributes directly determined by the key','W8.'],
+[1,'In the long table, dept_chair is not directly determined by EMPID','W8.'],
+[1,'Sometimes more attributes are needed, such as when a student fails a class','W8.'],
+[0,'3NF applies only to databases, not to classes','W8: "In your DB and class/data structure definitions, ensure 3NF".']]},
+{s:'data',src:'W8',q:'E/R diagram notation (part 1):',o:[
+[1,'Entity: rectangle','W8.'],[1,'Relation: diamond','W8.'],
+[1,'Plain edge: many-to-many','W8.'],[1,'Arrow: one-to-many or one-to-one','W8.'],
+[0,'Attribute: double rectangle','W8: attributes are small ovals.']]},
+{s:'data',src:'W8',q:'E/R diagram notation (part 2):',o:[
+[1,'Angular arrow: 0 or 1','W8.'],[1,'Rounded arrow: exactly 1','W8.'],
+[1,'Weak entity: double-edged rectangle, borrows its key','W8.'],
+[1,'Supporting relation: double-edged diamond','W8.'],
+[0,'A weak entity has its own good key','W8: "no appropriate key choice".']]},
+{s:'data',src:'W8',q:'The 3-bankers paradox (3 bankers, chopsticks):',o:[
+[1,'Fewer than 2 chopsticks: no solution','W8.'],
+[1,'2 to 3 chopsticks: deadlock is possible','W8.'],
+[1,'4 or more: no problem','W8.'],
+[0,'Most real-life problems are the 4+ case','W8: most are the 2nd case and need careful planning.'],
+[1,'It leads to priority queues and time-sharing in OS design','W8.']]},
+// ---------- PETRI ----------
+{s:'petri',src:'W9',q:'Petri net elements:',o:[
+[1,'Place: circle, a noun','W9.'],
+[1,'Transition: vertical bar, a verb','W9.'],
+[1,'Number of edges from a place = tokens needed to fire','W9.'],
+[1,'All input places are AND','W9.'],
+[0,'A small circle on an input edge means OR','W9: it means NOT.']]},
+{s:'petri',src:'W9',q:'His Petri net rules of thumb:',o:[
+[1,"Don't randomly assign tokens; leave places blank",'W9 a).'],
+[1,'Never connect 2 transitions directly','W9 b).'],
+[1,'Never connect 2 places directly','W9 c).'],
+[1,'No very powerful transition: I/O AND, no OR','W9 d).'],
+[0,'A transition can fire when only some of its inputs have tokens','W9: inputs are AND gates.']]},
+{s:'petri',src:'W9',q:'JSD (Jackson System Development):',o:[
+[1,'OO analysis: focus on data, not functionality','W9.'],
+[1,'Identify entities, then all services of each','W9.'],
+[1,'Organize services as a tree: condition, loop, sequence','W9: TM-equivalent.'],
+[1,'Elevator services: open/close door, move up/down, stop, install, repair/suspend, destroy','W9.'],
+[0,'JSD focuses on functionality rather than data','W9: the opposite.']]},
+{s:'petri',src:'W11; Spring 2022 and Fall 2020 midterms 1b',q:'Collaboration and sequence class diagrams:',o:[
+[1,'They are the main workhorses in system design','W11.'],
+[1,'The sequence class diagram is a reorganization of the collaboration one, arguably cleaner','W11.'],
+[1,'Elements: control class, data store class, I/O class, ordered data flows, user','W11 Figure 1.'],
+[0,'On the exam, draw both for extra credit','Exams say "don\'t do both, only one will be graded".'],
+[0,'Tokens mark available resources','That is a Petri net.']]},
+// ---------- PLAN ----------
+{s:'plan',src:'W10',q:'Which are cost estimation methods in his notes?',o:[
+[1,'Human hours','W10 a).'],[1,'Number of lines','W10 b).'],[1,'Price based on functionality','W10 c).'],
+[1,'Analogy (past experience)','W10 e).'],[1,'Weighted sum of lines by nature','W10 g).'],[0,'Number of developers','Not in his list.']]},
+{s:'plan',src:'W10',q:'Cost estimation pros and cons:',o:[
+[1,'Human hours: con, encourages cheating and rewards less efficient work','W10.'],
+[1,'Functionality price: con, deciding the price beforehand ("play god")','W10.'],
+[1,'Expert consulting: con, fake experts, trust, most costly','W10.'],
+[1,'Bidding: con, quality control, because price alone is not enough','W10.'],
+[0,'Analogy: con, trust problem','W10: analogy\'s pro is "no trust problem"; its con is the wrong experience.']]},
+{s:'plan',src:'W10',q:'Planning:',o:[
+[1,'Main subjects: hardware/software, software cost, personnel','W10.'],
+[1,'Hours and lines stay popular because of reputation, trust and long-term benefits','W10.'],
+[0,'Hours and lines are popular because they are the most accurate','W10 gives trust as the reason.'],
+[1,'Lines: pro, very simple; con, more useless lines and bad code','W10.']]},
+// ---------- TEAM ----------
+{s:'team',src:'W11',q:'Teamwork:',o:[
+[1,'Team performance is not the sum of individuals','W11.'],
+[1,'Positive example: 4×100 relay','W11.'],
+[1,'Negative example: tying legs together on a stick','W11: they end up crawling.'],
+[0,'A team always beats its individual members','W11: the leg-tying example.']]},
+{s:'team',src:'W11',q:'Team leadership:',o:[
+[1,'Democratic: all members equal','W11.'],
+[1,'Dictatorship/king: one leader decides everything','W11.'],
+[1,'Right format: double-headers, one PM and one tech leader','W11.'],
+[0,'Democratic is the recommended format','W11 recommends the mix.']]},
+{s:'team',src:'W11',q:'Types of developers:',o:[
+[1,'Interaction: love presentations, meetings, socializing','W11.'],
+[1,'Perfectionist: pushes for the best, too stressful','W11.'],
+[1,'Target/objective-based: gets things done to spec','W11.'],
+[1,'Optimal team: a mixture of all three','W11.'],
+[0,'Optimal team: all perfectionists','W11.']]},
+{s:'team',src:'W11',q:'Very close group (like family):',o:[
+[1,'Every day is Xmas, eager to work','W11 pros.'],
+[1,'Egoless coding/analysis','W11 pros.'],
+[1,'Less critical, so bad quality','W11 cons.'],
+[1,'Higher-ups hate close teams','W11 cons.'],
+[0,'Makes your program more robust','W11: that is the very loose group.']]},
+{s:'team',src:'W11',q:'Very loose and professional groups:',o:[
+[1,'Very loose: members are enemies, find trouble with others','W11.'],
+[1,'Very loose pro: more robust programs, survivor experience','W11.'],
+[1,'Professional: neither friends nor enemies; free to criticize or praise','W11.'],
+[1,'Professional pro: less risk to higher-ups','W11.'],
+[0,'Professional pro: egoless coding','W11: professional con is "no egoless design/coding".']]},
+// ---------- DESIGN ----------
+{s:'design',src:'W12; Fall 2021 final 1b',q:'Levels of design:',o:[
+[1,'High level: system architecture, module partitioning, module interactions','W12.'],
+[1,'Low level: internal module structure, algorithms, data structures','W12.'],
+[1,'Modularization: divide and conquer, using innate functionality as the basis','W12.'],
+[0,'Module partitioning is low-level design','W12: high level.']]},
+{s:'design',src:'W12',q:'Software quality measures:',o:[
+[1,'User-friendliness: pleases users, easy to learn and use','W12.'],
+[1,'Understandability: easy for peer developers or yourself; good for maintenance','W12.'],
+[1,'Efficiency: low time and space complexity','W12.'],
+[1,'New measure: close cohesion + loose coupling','W12.'],
+[0,'Understandability means an easy GUI','That is user-friendliness.']]},
+{s:'design',src:'W12',q:'Which improve user-friendliness?',o:[
+[1,'Clear prompts that guide users','W12: pleases users.'],
+[1,'An easy GUI','W12.'],
+[0,'Meaningful variable names','Understandability.'],
+[0,'Comments explaining the algorithm','Understandability.'],
+[1,'Easy to learn and use','W12.']]},
+{s:'design',src:'W12',q:'Cohesion levels:',o:[
+[1,'Coincidental is the worst ("trash bin")','W12.'],
+[1,'Temporal is the minimally acceptable level to pass code review','W12.'],
+[1,'Functional and informational are equally best','W12.'],
+[0,'Procedural is the worst','W12: coincidental is.'],
+[1,'Order: coincidental, logical, temporal, procedural, functional/informational','W12.']]},
+{s:'design',src:'W12',q:'Cohesion definitions:',o:[
+[1,'Logical: tasks share a physical or logical category','W12.'],
+[1,'Temporal: related by time, likely used together','W12.'],
+[1,'Procedural: prior actions are needed to invoke later ones','W12.'],
+[1,'Informational: a well-defined class (think 3NF)','W12.'],
+[0,'Coincidental: one well-defined task','W12: that is functional.']]},
+{s:'design',src:'W12',q:'Coupling levels:',o:[
+[1,'Content: one module accesses or changes another\'s private data. Worst.','W12.'],
+[1,'Common: modules share global data; barely acceptable, must justify','W12.'],
+[1,'Control: one module\'s output controls the caller\'s flow','W12.'],
+[1,'Stamp: not all data passed is used by the called module','W12.'],
+[0,'Data coupling is worse than control coupling','W12 order: content, common, control, stamp, data, none (best).']]},
+{s:'design',src:'W12',q:'Rules for grading coupling:',o:[
+[1,'Coupling is between two modules; always name caller and callee','W12.'],
+[1,'A "coupling level" for one module alone scores no points','W12.'],
+[1,'Check every possible interaction between the two modules','W12.'],
+[1,'If more than one level applies, pick the worst','W12: content + control means content.'],
+[0,'If more than one level applies, pick the best','W12.']]},
+{s:'design',src:'W12',q:'Lessons from high-level design:',o:[
+[1,'Global variables: minimally acceptable, use with caution','W12.'],
+[1,'goto causes content coupling','W12.'],
+[1,'Dijkstra strongly disliked goto','W12.'],
+[1,'Knuth: goto is understandable for error handling and breaking out of nested loops; explain it in comments','W12.'],
+[0,'goto is never allowed','W12 gives Knuth\'s exceptions.']]},
+{s:'design',src:'Spring 2020 and Fall 2021 finals, Q4 (written)',q:'Cohesion of these modules (my reading of his levels):',o:[
+[1,'"Write the specification, finish the project based on it": procedural','The first task is needed before the second.'],
+[1,'"Type a resume; print an assignment; scan a picture": logical','Same category (document/device tasks), otherwise unrelated. Some would argue coincidental.'],
+[1,'"Read a file; update this file; save the file": procedural','Each step needs the one before. A textbook might say communicational, which is not in his list.'],
+[0,'"Type the username; type the password": coincidental','Clearly related, so not coincidental. Temporal (done together at login) is the usual answer.'],
+[0,'"Scan bar-code; get money; give changes; give item": coincidental','A clear sequence of related steps, so not coincidental.']]},
+{s:'design',src:'Fall 2021 final, Q4 (written, 10 pts)',pre:'Module A: private int A_state;\n  A_state = (module)C(7, 8);\n  if (A_state > 4) global_time = 8; else global_time = 100;\nModule B: A_state = rand()%4;\n  if (A_state == 1) global_time = 6;\nModule C: private int C_state; parameters i, j;\n  if (i%2) C_state = 7; else C_state = 100;\n  return C_state + rand()%4;\nModule D: if ((module)C(rand()%8) > 10) print("good");\n  else global_time = global_time + 20',q:'Coupling between these modules (my analysis):',o:[
+[1,'A and B: content','B writes A\'s private A_state. They also share global_time (common), but content is worse.'],
+[1,'A calls C: control','C\'s return value decides A\'s if-branch. A also passes 8 for j, which C ignores (stamp), but control is worse.'],
+[1,'A and D: common','Both use global_time.'],
+[0,'A and B: data','B changes A\'s private data, which is content coupling.'],
+[1,'B and C: no direct relation','B never calls C and they share no data.']]},
+// ---------- LOW ----------
+{s:'low',src:'W13',q:'Low-level design and search:',o:[
+[1,'Exploit every possible constraint to be efficient','W13.'],
+[1,'Min/max search is O(n); sublinear is impossible (proof by contradiction)','W13.'],
+[1,'A good idea can still reduce the k in kn','W13: pairing gives about 1.5n comparisons.'],
+[0,'Binary search works only on a sorted list','W13: "not necessarily only about a sorted list".'],
+[1,'Binary search key: keep the invariant while cutting the data by a big chunk','W13.']]},
+{s:'low',src:'W13',q:'Puzzles:',o:[
+[1,'Bead problem: use each balance reading\'s result in later weighings','W13.'],
+[1,'8 bottles: give each bottle a binary code, and one rat tastes all bottles with a 1 in its bit','W13.'],
+[1,'So 3 rats are enough for 8 bottles','2³ = 8.'],
+[0,'You need 8 rats for 8 bottles','The binary code needs log₂8 = 3.']]},
+{s:'low',src:'W13',q:'Shannon and entropy:',o:[
+[1,'Entropy measures uncertainty/surprise','W13.'],
+[1,'H(X) = −Σ p(x) log p(x)','W13.'],
+[1,'Rare symbols carry more information','I(x) = −log p(x) grows as p falls.'],
+[1,'Compression gives shorter codes to more frequent symbols','W13.'],
+[0,"'z' should get a shorter code than 'a' in English text",'W13: the opposite.']]},
+{s:'low',src:'W13',q:'Huffman and arithmetic coding:',o:[
+[1,'Huffman: sort by probability, merge the 2 smallest, reinsert, repeat','W13.'],
+[1,'For w: 0.2, q: 0.1, a: 0.7, the codes are q: 00, w: 01, a: 1','W13.'],
+[1,'Huffman codes have integer lengths, so they are not optimal per H(X)','W13.'],
+[0,'Huffman is the current dominant entropy coding','W13: arithmetic coding is.'],
+[1,'Arithmetic coding: if a gets [0, 0.5), then "aa" gets [0, 0.25)','W13.']]},
+{s:'low',src:'W13',q:'Redundancy:',o:[
+[1,'Compression is all about removing redundancy','W13.'],
+[1,'Reliable communication adds redundancy on purpose','W13.'],
+[1,'Naive approach: repeat symbols','W13.'],
+[1,'Barcode parity: one digit makes the total mod 10 equal 0; otherwise it\'s fake','W13.'],
+[0,'Adding parity digits makes data easier to fake','W13: more parity digits make attacks impossible.']]},
+{s:'low',src:'Oct 2021 and Spring 2022 midterms',q:'System reliability, each module succeeding with 0.9:',o:[
+[1,'Two in series: 0.9 × 0.9 = 0.81','Series multiplies successes.'],
+[1,'Two in parallel: 1 − 0.1 × 0.1 = 0.99','Parallel fails only if both fail.'],
+[1,'Failure rate 0.5, two side by side: failure 0.25','Oct 2021 midterm Q2.'],
+[0,'Two in parallel: 0.81','That is series.'],
+[1,'Module 1, then (2 and 3 in series) parallel with 4: 0.9 × (1 − 0.19 × 0.1) = 0.8829','Spring 2022 midterm Q5.']]},
+// ---------- TEST ----------
+{s:'test',src:'W13',q:'Testing terms:',o:[
+[1,'Verification: the system meets the specified requirements','W13.'],
+[1,'Validation: verification plus other quality measures, building reputation (Apple)','W13.'],
+[1,'Falsification: try to break the system','W13.'],
+[1,'Use try-catch (Python) to make the system robust','W13.'],
+[0,'Validation is a smaller part of verification','W13: validation includes verification.']]},
+{s:'test',src:'W13; on all older finals',q:'Black-box and white-box testing:',o:[
+[1,'Black-box: design I/O pairs from the spec','W13.'],
+[1,'Black-box is more popular: no need to know the inside','W13.'],
+[1,'White-box (glass-box, structural): knows all details, tests all paths','W13.'],
+[1,'White-box is good only for core parts','W13.'],
+[0,'White-box is practical for the entire system','W13: "impractical for the entire system".']]},
+{s:'test',src:'W13',q:'Top-down and bottom-up testing:',o:[
+[1,'Top-down is more popular','W13.'],
+[1,'Overall features matter more than low-level details','W13.'],
+[1,'Crucial parts still get special attention','W13.'],
+[0,'Bottom-up is more popular','W13.']]},
+{s:'test',src:'W13; Spring 2020 final 1e',q:'Re-engineering vs. reverse engineering:',o:[
+[1,'Re-engineering: rewrite or redesign a legacy system, same functionality','W13.'],
+[1,'Re-engineering is easier than starting fresh: the working system answers questions 24/7','W13.'],
+[1,'Reverse engineering: extract design or spec from binaries (.exe to diagrams)','W13.'],
+[1,'Reverse engineering is widely used, though not always admitted','W13.'],
+[0,'Re-engineering changes the functionality','W13: "without changing its functionality".']]},
+{s:'test',src:'W13',q:'AI in implementation:',o:[
+[1,'Use AI as your assistant, like a car or bike','W13.'],
+[1,"Don't over-rely on it",'W13.'],
+[1,'Understand the code before putting it in your system','W13.'],
+[0,'The AI tool is responsible for bugs in its code','W13: "You own and are accountable for the code".'],
+[1,'LLMs can summarize code, which helps reverse engineering','W13.']]},
+{s:'test',src:'W13; Fall 2020 and Fall 2021 finals 1a',q:'Ethics and data responsibilities:',o:[
+[1,'More algorithm and data power means more responsibility','W13.'],
+[1,'Be respectful, competent and careful; put privacy and security first','W13.'],
+[1,'Medical: privacy, and benefit to patients and doctors','W13.'],
+[1,'Financial: nondisclosure and fraud prevention','W13.'],
+[0,'Military: share data freely across clearance levels','W13: clearance and data levels.']]},
+// ---------- OLD ----------
+{s:'old',src:'Spring 2020 and Fall 2020 finals 1b',q:'CASE toolkit:',o:[
+[1,'CASE = computer-aided software engineering','Standard definition.'],
+[1,'A collection of tools that help software development','Standard definition.'],
+[1,'An IDE such as VS Code is one example','From your review PDF.'],
+[0,'A CASE toolkit is a testing standard','Not true.']]},
+{s:'old',src:'Fall 2020 and Fall 2021 finals 1e',q:'Alpha and beta versions:',o:[
+[1,'Alpha: early, limited release, focused on core functions and major bugs','Standard definition.'],
+[1,'Beta: more mature, released to outside users for feedback','Standard definition.'],
+[0,'Beta comes before alpha','Alpha comes first.'],
+[1,'Both come before the final release','Standard.']]},
+{s:'old',src:'Fall 2020 and Fall 2021 finals 1a',q:'Legal responsibilities for data:',o:[
+[1,'Medical center: patient privacy (HIPAA in the US)','Your review PDF; W13 says privacy.'],
+[1,'Private company: follow data laws, consent and nondisclosure','Your review PDF; W13 financial.'],
+[1,'National security: clearance and classified data levels','W13.'],
+[0,'National security data can go to anyone with a degree','Not true.']]},
+{s:'old',src:'W4; Fall 2020 and Spring 2022 midterms 1d',q:'SQL, OO and functional programming:',o:[
+[1,'OO helps with moving targets through data abstraction','W4.'],
+[1,'Functional programming: functions are first-class objects, higher-order functions','W4.'],
+[1,'SQL works on relational data (tables, keys)','W8 relational model.'],
+[0,'Functional programming relies on mutable global state','Standard: FP avoids mutable state.']]}
+];
+
+const L='abcdef';
+const KEY='mcq322.v1';
+let st={sel:{},done:{}};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
+if(window.claude?.hot?.data?.sel)st=window.claude.hot.data;
+window.claude?.hot?.snapshot?.(()=>st);
+let showAll=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const nav=document.getElementById('nav');
+nav.innerHTML='<a href="#traps">Mix-ups</a>'+SEC.map(s=>`<a href="#${s[0]}">${s[1].split(':')[0]}</a>`).join('');
+
+const list=document.getElementById('list');
+list.innerHTML=SEC.map(s=>{
+ const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q.s===s[0]);
+ return `<section id="${s[0]}"><h2>${s[1]}</h2><p class="blurb">${s[2]} ${qs.length} questions.</p>`+
+ qs.map(([q,i])=>`<div class="q" id="q${i}"><div class="src"><b>${i+1}.</b> ${q.src} · ${q.p||4} pts</div><p class="stem">${q.q}</p>${q.pre?`<pre>${q.pre.replace(/</g,'&lt;')}</pre>`:''}`+
+  q.o.map((o,j)=>`<label class="o ${o[0]===1?'y':o[0]===0?'n':'m'}" data-j="${j}"><input type="checkbox" id="c${i}_${j}"><span class="box">${L[j]}</span><span class="t">${o[1]}<span class="why"><span class="tag ${o[0]===1?'y':o[0]===0?'n':'m'}">${o[0]===1?'Right.':o[0]===0?'Wrong.':'Debatable.'}</span>${o[2]}</span></span></label>`).join('')+
+  `<div class="foot"><button class="chk" data-i="${i}">Check</button><span class="res" id="r${i}"></span></div></div>`).join('')+'</section>';
+}).join('');
+
+function score(i){
+ const q=Q[i],sel=st.sel[i]||[];let err=0;
+ q.o.forEach((o,j)=>{if(o[0]===2)return;if((o[0]===1)!==sel.includes(j))err++});
+ const p=q.p||4,pen=q.pen||1;return [Math.max(0,p-pen*err),p,err];
+}
+function paint(i){
+ const el=document.getElementById('q'+i),sel=st.sel[i]||[],on=showAll||st.done[i];
+ el.classList.toggle('shown',!!on);
+ el.querySelectorAll('.o').forEach(lb=>{const j=+lb.dataset.j;const c=sel.includes(j);lb.querySelector('input').checked=c;lb.classList.toggle('picked',c);lb.classList.toggle('missed',!c&&lb.classList.contains('y')&&!!st.done[i])});
+ const r=document.getElementById('r'+i),b=el.querySelector('.chk');
+ if(st.done[i]){const [g,p,e]=score(i);r.textContent=`${g} / ${p}`+(e?` (${e} wrong or missed)`:' · full marks');r.className='res '+(e?'part':'full');b.textContent='Try again'}
+ else{r.textContent='';r.className='res';b.textContent='Check'}
+}
+function total(){
+ const ids=Object.keys(st.done).filter(k=>st.done[k]);let g=0,p=0;ids.forEach(i=>{const s=score(+i);g+=s[0];p+=s[1]});
+ document.getElementById('total').innerHTML=ids.length?`${g} / ${p} points<small>${ids.length} of ${Q.length} questions checked</small>`:`${Q.length} questions<small>none checked yet</small>`;
+}
+Q.forEach((_,i)=>paint(i));total();
+
+list.addEventListener('change',e=>{
+ const m=e.target.id.match(/^c(\d+)_(\d+)$/);if(!m)return;const i=+m[1],j=+m[2];
+ if(st.done[i]){e.target.checked=!e.target.checked;return}
+ const s=new Set(st.sel[i]||[]);e.target.checked?s.add(j):s.delete(j);st.sel[i]=[...s];save();paint(i);
+});
+list.addEventListener('click',e=>{
+ const b=e.target.closest('.chk');
+ if(!b){const lb=e.target.closest('.o');if(lb&&st.done[lb.closest('.q').id.slice(1)])e.preventDefault();return}
+ const i=+b.dataset.i;
+ if(st.done[i]){st.done[i]=false;st.sel[i]=[]}else st.done[i]=true;
+ save();paint(i);total();
+});
+const mode=document.getElementById('mode');
+mode.addEventListener('click',()=>{showAll=!showAll;mode.setAttribute('aria-pressed',showAll);mode.textContent=showAll?'Hide answers':'Show all answers';Q.forEach((_,i)=>paint(i))});
+document.getElementById('reset').addEventListener('click',()=>{st={sel:{},done:{}};save();Q.forEach((_,i)=>paint(i));total()});
+}
+</script>
+</body>
+</html>
